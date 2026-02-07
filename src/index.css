@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Athar Studio Design System
+   A cozy-modern aesthetic for handcrafted concrete & candles
+   Colors in HSL format
+*/
+
+@layer base {
+  :root {
+    /* Core brand color - Athar Neon Green */
+    --athar-green: 142 71% 45%;
+    --athar-green-glow: 142 76% 55%;
+    --athar-green-muted: 142 30% 35%;
+    
+    /* Light mode - Warm, creamy, inviting */
+    --background: 40 33% 98%;
+    --foreground: 220 20% 15%;
+
+    --card: 40 25% 96%;
+    --card-foreground: 220 20% 15%;
+
+    --popover: 40 33% 98%;
+    --popover-foreground: 220 20% 15%;
+
+    --primary: 142 71% 45%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 35 25% 91%;
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 35 20% 93%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 142 40% 92%;
+    --accent-foreground: 142 71% 30%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 20% 88%;
+    --input: 35 20% 88%;
+    --ring: 142 71% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom surfaces */
+    --surface-elevated: 40 30% 99%;
+    --surface-sunken: 35 20% 94%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(35 25% 95%) 0%, hsl(40 33% 98%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(40 30% 99%) 0%, hsl(35 25% 96%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(142 71% 45%) 0%, hsl(142 76% 55%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(220 20% 15% / 0.03);
+    --shadow-md: 0 4px 6px -1px hsl(220 20% 15% / 0.05), 0 2px 4px -2px hsl(220 20% 15% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(220 20% 15% / 0.08), 0 4px 6px -4px hsl(220 20% 15% / 0.05);
+    --shadow-glow: 0 0 20px 0 hsl(142 71% 45% / 0.15);
+    
+    /* Sidebar */
+    --sidebar-background: 40 25% 96%;
+    --sidebar-foreground: 220 20% 15%;
+    --sidebar-primary: 142 71% 45%;
+    --sidebar-primary-foreground: 220 20% 10%;
+    --sidebar-accent: 142 40% 92%;
+    --sidebar-accent-foreground: 142 71% 30%;
+    --sidebar-border: 35 20% 88%;
+    --sidebar-ring: 142 71% 45%;
+  }
+
+  .dark {
+    /* Dark mode - Deep, sophisticated, warm */
+    --background: 220 20% 7%;
+    --foreground: 40 20% 95%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 220 20% 7%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 142 71% 45%;
+    --primary-foreground: 220 20% 7%;
+
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 40 20% 90%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 142 30% 15%;
+    --accent-foreground: 142 71% 55%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 142 71% 45%;
+
+    /* Custom surfaces */
+    --surface-elevated: 220 18% 12%;
+    --surface-sunken: 220 20% 5%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(220 20% 5%) 0%, hsl(220 18% 10%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(220 18% 12%) 0%, hsl(220 18% 10%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(142 71% 40%) 0%, hsl(142 76% 50%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.2);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.3), 0 2px 4px -2px hsl(0 0% 0% / 0.2);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.4), 0 4px 6px -4px hsl(0 0% 0% / 0.2);
+    --shadow-glow: 0 0 30px 0 hsl(142 71% 45% / 0.25);
+    
+    /* Sidebar */
+    --sidebar-background: 220 18% 10%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 142 71% 45%;
+    --sidebar-primary-foreground: 220 20% 7%;
+    --sidebar-accent: 142 30% 15%;
+    --sidebar-accent-foreground: 142 71% 55%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 142 71% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  /* RTL Support */
+  [dir="rtl"] body {
+    font-family: 'Inter', 'Noto Sans Arabic', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', 'Noto Serif Arabic', serif;
+  }
+}
+
+@layer components {
+  /* Athar specific component styles */
+  .athar-container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  
+  .athar-section {
+    @apply py-16 md:py-24;
+  }
+  
+  .athar-glow {
+    @apply relative;
+  }
+  
+  .athar-glow::after {
+    content: '';
+    @apply absolute inset-0 rounded-full opacity-50 blur-xl;
+    background: hsl(var(--primary));
+    z-index: -1;
+  }
+  
+  .athar-text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+  
+  .athar-card {
+    @apply rounded-2xl border border-border bg-card p-6 transition-all duration-300;
+    box-shadow: var(--shadow-md);
+  }
+  
+  .athar-card:hover {
+    box-shadow: var(--shadow-lg);
+    @apply border-primary/30;
+  }
+  
+  .athar-glass {
+    @apply backdrop-blur-lg;
+    background: hsl(var(--card) / 0.8);
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scale-in 0.3s ease-out;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slide-up {
+    from { 
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes scale-in {
+    from { 
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to { 
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
