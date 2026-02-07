@@ -11,7 +11,7 @@ const Cart: React.FC = () => {
   const { t, language, isRTL } = useLanguage();
   const { items, updateQuantity, removeItem, totalPrice } = useCart();
 
-  const shippingCost = 50; // Cairo/Giza default
+  // Removed shippingCost
 
   if (items.length === 0) {
     return (
@@ -137,22 +137,12 @@ const Cart: React.FC = () => {
             <div className="lg:col-span-1">
               <div className="athar-card sticky top-24">
                 <h2 className="font-semibold text-lg mb-4">Order Summary</h2>
-                
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Subtotal</span>
-                    <span>{totalPrice} {t('currency')}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">Shipping (Cairo/Giza)</span>
-                    <span>{shippingCost} {t('currency')}</span>
-                  </div>
-                  <div className="pt-3 border-t border-border flex justify-between font-bold text-lg">
-                    <span>Total</span>
-                    <span className="text-primary">{totalPrice + shippingCost} {t('currency')}</span>
+                    <span className="text-muted-foreground">Total</span>
+                    <span className="text-primary font-bold">{totalPrice} {t('currency')}</span>
                   </div>
                 </div>
-
                 {/* Has custom items notice */}
                 {items.some(i => i.isCustom) && (
                   <div className="mt-4 p-3 rounded-xl bg-primary/10 text-sm">
@@ -162,15 +152,12 @@ const Cart: React.FC = () => {
                     </p>
                   </div>
                 )}
-
-                <Button variant="hero" size="lg" className="w-full mt-6">
-                  Proceed to Checkout
-                  <ArrowRight className={cn("h-5 w-5", isRTL && "rotate-180")} />
-                </Button>
-
-                <p className="text-xs text-center text-muted-foreground mt-4">
-                  {t('shipping.metro')}
-                </p>
+                <Link to="/checkout">
+                  <Button variant="hero" size="lg" className="w-full mt-6">
+                    Proceed to Checkout
+                    <ArrowRight className={cn("h-5 w-5", isRTL && "rotate-180")} />
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>
